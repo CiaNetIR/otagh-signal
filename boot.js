@@ -1,4 +1,4 @@
-import init, { mount } from "./signal.js";
+import init, { mount } from "./signal.js?v=4";
 
 const w = window;
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
