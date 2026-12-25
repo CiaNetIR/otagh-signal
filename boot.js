@@ -1,4 +1,4 @@
-import init, { mount } from "./signal.js?v=5";
+import init, { mount } from "./signal.js?v=6";
 
 const w = window;
 if (!w.__signalBoot) {
@@ -10,3 +10,11 @@ if (!w.__signalBoot) {
 }
 await w.__signalBoot;
 w.__signalMount?.();
+
+document.addEventListener("pointerdown", (e) => {
+  const dock = e.target.closest?.(".dock");
+  if (dock) dock.classList.add("holding");
+});
+const release = () => document.querySelectorAll(".dock.holding").forEach((d) => d.classList.remove("holding"));
+document.addEventListener("pointerup", release);
+document.addEventListener("pointercancel", release);
