@@ -25,6 +25,12 @@ if (!w.__signalBoot) {
     w.__signalMount = () => {
       mount("signal-root");
       armPointer();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelectorAll("#signal-root video").forEach((v) => {
+          v.pause();
+          v.removeAttribute("autoplay");
+        });
+      }
     };
     document.dispatchEvent(new Event("signal-ready"));
   })();

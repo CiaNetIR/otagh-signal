@@ -112,6 +112,18 @@ h2 { margin: 0.35rem 0 0; font-size: clamp(1.8rem, 6vw, 3.4rem); font-weight: 60
 .grid.two { grid-template-columns: 1fr; }
 .row { display: flex; justify-content: space-between; gap: 0.7rem; align-items: center; }
 .ledger { display: flex; flex-direction: column; }
+.reel { display: grid; gap: 0.55rem; }
+.film, .still { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.film video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
+  transform: scale(1.04) translate3d(calc(var(--px) * -14px), calc(var(--py) * 8px), 0);
+  transition: transform 700ms var(--ease);
+}
+.stills { display: grid; gap: 0.5rem; }
+.still img { width: 100%; height: 11rem; object-fit: cover; display: block; }
+.film figcaption, .still figcaption {
+  position: absolute; inset-inline-start: 0.55rem; bottom: 0.45rem; margin: 0;
+  font-size: 0.72rem; color: var(--fg); background: rgba(8, 9, 12, 0.72); padding: 0.12rem 0.4rem;
+}
 .rowline {
   display: grid; grid-template-columns: 2rem 1fr auto; gap: 0.75rem; align-items: center;
   width: 100%; text-align: start; border-width: 0 0 1px; border-radius: 0; background: transparent;
@@ -200,6 +212,7 @@ button.svc:hover { border-color: #3a3140; }
   .hero { grid-template-columns: 1.1fr 0.9fr; min-height: 22rem; }
   .core { width: 100%; margin: 0; }
   .grid.two { grid-template-columns: 1fr 1fr; }
+  .stills { grid-template-columns: 1.35fr 0.85fr 1fr; }
 }
 @media (min-width: 960px) {
   .shell { display: grid; grid-template-columns: 16rem 1fr; }
