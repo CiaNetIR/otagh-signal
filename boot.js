@@ -45,6 +45,19 @@ function armMotion() {
     return [0, Math.min(0, el.parentElement.clientWidth - el.scrollWidth)];
   };
 
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest?.("[data-film]");
+    if (!b) return;
+    const v = root.querySelector("video");
+    if (!v) return;
+    if (v.paused) {
+      v.play();
+      b.textContent = "توقف فیلم";
+    } else {
+      v.pause();
+      b.textContent = "پخش فیلم";
+    }
+  });
   root.addEventListener("pointerdown", (e) => {
     if (!e.target.closest(".strip")) return;
     drag = true;
