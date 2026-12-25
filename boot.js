@@ -1,4 +1,4 @@
-import init, { mount } from "./signal.js?v=6";
+import init, { mount } from "./signal.js?v=7";
 
 const w = window;
 if (!w.__signalBoot) {
